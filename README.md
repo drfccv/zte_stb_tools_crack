@@ -4,7 +4,7 @@
 
 ## 在线使用
 
-🌐 **访问地址**: [https://drfccv.github.io/ZTE_STB_Tools_Crack](https://drfccv.github.io/ZTE_STB_Tools_Crack)
+🌐 **访问地址**: [https://drfccv.github.io/zte_stb_tools_crack/](https://drfccv.github.io/zte_stb_tools_crack/)
 
 ## 功能说明
 
