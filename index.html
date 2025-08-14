@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZTE STB Tools 激活码生成器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            background: white;
+            min-height: 100vh;
+            padding: 32px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .header p {
+            color: #6c757d;
+            font-size: 1em;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #495057;
+            font-weight: 500;
+            font-size: 0.95em;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            font-family: 'Courier New', monospace;
+            background: #fff;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 0.95em;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: #0056b3;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 123, 255, 0.2);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .result {
+            margin-top: 24px;
+            padding: 16px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #007bff;
+        }
+
+        .result h3 {
+            color: #2c3e50;
+            margin-bottom: 12px;
+            font-size: 1.1em;
+        }
+
+        .result-item {
+            margin-bottom: 12px;
+        }
+
+        .result-item label {
+            color: #6c757d;
+            font-size: 0.85em;
+            margin-bottom: 4px;
+        }
+
+        .result-item .value {
+            background: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            word-break: break-all;
+            border: 1px solid #dee2e6;
+            font-size: 0.9em;
+        }
+
+        .error {
+            background: #fff5f5;
+            border-left-color: #dc3545;
+            color: #721c24;
+        }
+
+        .success {
+            background: #f0f9ff;
+            border-left-color: #28a745;
+            color: #155724;
+        }
+
+        .info {
+            background: #e7f3ff;
+            border: 1px solid #b3d7ff;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 20px;
+            color: #004085;
+        }
+
+        .copy-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            cursor: pointer;
+            margin-left: 8px;
+            transition: background 0.2s ease;
+        }
+
+        .copy-btn:hover {
+            background: #218838;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 16px;
+            }
+
+            .header h1 {
+                font-size: 1.6em;
+            }
+
+            .header p {
+                font-size: 0.9em;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .container {
+                padding: 48px 10%;
+            }
+        }
+
+        @media (min-width: 1600px) {
+            .container {
+                padding: 48px 15%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>ZTE STB Tools 激活码生成器</h1>
+            <p>输入机器码，自动生成对应的激活码</p>
+        </div>
+
+        <div class="info">
+            <strong>使用说明：</strong>
+            <ul style="margin-left: 20px; margin-top: 10px;">
+                <li>输入完整的机器码（包含"sq"前缀）</li>
+                <li>选择对应的STB工具版本</li>
+                <li>点击生成按钮获取激活码</li>
+                <li>支持2.0.0、2.1.1和8.1.1版本</li>
+            </ul>
+        </div>
+
+        <form id="generateForm">
+            <div class="form-group">
+                <label for="machineCode">机器码：</label>
+                <textarea id="machineCode" placeholder="请输入完整的机器码，例如：sq12780001..." required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="version">STB工具版本：</label>
+                <select id="version" required>
+                    <option value="">请选择版本</option>
+                    <option value="2.1.1">2.1.1 / 8.1.1 (通用版本)</option>
+                    <option value="2.0.0">2.0.0</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn">生成激活码</button>
+        </form>
+
+        <div id="result" style="display: none;"></div>
+        
+        <!-- 3DES加解密测试区域 -->
+        <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #dee2e6;">
+            <div class="header" style="margin-bottom: 24px;">
+                <h2 style="color: #2c3e50; font-size: 1.5em; margin-bottom: 8px; font-weight: 600;">3DES加解密测试</h2>
+                <p style="color: #6c757d; font-size: 0.9em;">测试3DES ECB PKCS7加密和解密功能</p>
+            </div>
+            
+            <form id="cryptForm">
+                <div class="form-group">
+                    <label for="operation">操作类型：</label>
+                    <select id="operation" required>
+                        <option value="decrypt">解密</option>
+                        <option value="encrypt">加密</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="hexKey">HEX密钥（32或48字符）：</label>
+                    <input type="text" id="hexKey" placeholder="例如：2900000023480000CC319D6800000000" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="hexData" id="dataLabel">HEX密文：</label>
+                    <textarea id="hexData" placeholder="请输入要解密的HEX密文" required></textarea>
+                </div>
+                
+                <button type="submit" class="btn" id="cryptBtn">解密</button>
+            </form>
+            
+            <div id="cryptResult" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <script>
+        class ZTESTBGenerator {
+            constructor() {
+                this.form = document.getElementById('generateForm');
+                this.resultDiv = document.getElementById('result');
+                this.init();
+            }
+
+            init() {
+                this.form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.generateActivationCode();
+                });
+            }
+
+            hexToBytes(hex) {
+                const bytes = [];
+                for (let i = 0; i < hex.length; i += 2) {
+                    bytes.push(parseInt(hex.substr(i, 2), 16));
+                }
+                return new Uint8Array(bytes);
+            }
+
+            bytesToHex(bytes) {
+                return Array.from(bytes).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+            }
+
+            decrypt3DES(ciphertext, key) {
+                try {
+                    let fullKey = key;
+                    if (key.length === 32) {
+                        fullKey = key + "0000000000000000";
+                    } else if (key.length !== 48) {
+                        throw new Error('密钥长度必须为32个字符（16字节）或48个字符（24字节）');
+                    }
+                    const keyHex = CryptoJS.enc.Hex.parse(fullKey);
+                    const ciphertextHex = CryptoJS.enc.Hex.parse(ciphertext);
+                    
+                    const decrypted = CryptoJS.TripleDES.decrypt(
+                        { ciphertext: ciphertextHex },
+                        keyHex,
+                        {
+                            mode: CryptoJS.mode.ECB,
+                            padding: CryptoJS.pad.Pkcs7
+                        }
+                    );
+                    
+                    return decrypted.toString(CryptoJS.enc.Hex).toUpperCase();
+                } catch (error) {
+                    throw new Error('3DES解密失败: ' + error.message);
+                }
+            }
+
+            encrypt3DES(plaintext, key) {
+                try {
+                    let fullKey = key;
+                    if (key.length === 32) {
+                        fullKey = key + "0000000000000000";
+                    } else if (key.length !== 48) {
+                        throw new Error('密钥长度必须为32个字符（16字节）或48个字符（24字节）');
+                    }
+                    const keyHex = CryptoJS.enc.Hex.parse(fullKey);
+                    const plaintextHex = CryptoJS.enc.Hex.parse(plaintext);
+                    
+                    const encrypted = CryptoJS.TripleDES.encrypt(
+                        plaintextHex,
+                        keyHex,
+                        {
+                            mode: CryptoJS.mode.ECB,
+                            padding: CryptoJS.pad.Pkcs7
+                        }
+                    );
+                    
+                    return encrypted.ciphertext.toString(CryptoJS.enc.Hex).toUpperCase();
+                } catch (error) {
+                    throw new Error('3DES加密失败: ' + error.message);
+                }
+            }
+
+            parseMachineCode(machineCode) {
+                machineCode = machineCode.replace(/\s+/g, '').toUpperCase();
+                
+                if (!machineCode.startsWith('SQ')) {
+                    throw new Error('机器码必须以"SQ"开头');
+                }
+
+                const hexData = machineCode.substring(2);
+                
+                if (hexData.length < 40) {
+                    throw new Error('机器码长度不足');
+                }
+
+                const byte0 = hexData.substring(0, 2);
+                const cipherLength = hexData.substring(2, 4);
+                const fixed = hexData.substring(4, 8);
+                // 密钥从第8字节开始，长度为16字节
+                const key = hexData.substring(8, 40);
+                // 密文从第40字节开始，但需要跳过前48字节的版本信息
+                const fullCiphertext = hexData.substring(40);
+                const ciphertext = fullCiphertext.substring(96); // 跳过前48字节(96个字符)
+
+                if (byte0 !== '14' && byte0 !== '12') {
+                    throw new Error('机器码格式错误：byte0必须为0x14或0x12');
+                }
+
+                if (cipherLength !== '78' && cipherLength !== '70') {
+                    throw new Error('机器码格式错误：密文长度标识不正确');
+                }
+
+                if (fixed !== '0001') {
+                    throw new Error('机器码格式错误：固定标识不正确');
+                }
+
+                return {
+                    cipherLength,
+                    key: key,
+                    fullKey: key + "0000000000000000",
+                    ciphertext
+                };
+            }
+
+            parseDecryptedData(decryptedHex) {
+                const bytes = this.hexToBytes(decryptedHex);
+                
+                // 提取版本信息（前48字节）
+                let versionString = '';
+                for (let i = 0; i < 48 && i < bytes.length; i++) {
+                    if (bytes[i] === 0) break; // 遇到null字符停止
+                    versionString += String.fromCharCode(bytes[i]);
+                }
+                
+                const hardwareId = this.bytesToHex(bytes.slice(48, 64));
+                const registryId = this.bytesToHex(bytes.slice(64, 76));
+
+                return {
+                    versionString: versionString.trim(),
+                    hardwareId,
+                    registryId
+                };
+            }
+
+            parseFullMachineCodeData(machineCode) {
+                machineCode = machineCode.replace(/\s+/g, '').toUpperCase();
+                
+                if (!machineCode.startsWith('SQ')) {
+                    throw new Error('机器码必须以"SQ"开头');
+                }
+
+                const hexData = machineCode.substring(2);
+                
+                // 从第41字符开始到结尾进行解密
+                const fullCiphertext = hexData.substring(40);
+                
+                // 提取密钥（第8-40字节）
+                const key = hexData.substring(8, 40);
+                const fullKey = key + "0000000000000000";
+                
+                // 解密完整数据
+                const decryptedHex = this.decrypt3DES(fullCiphertext, fullKey);
+                const bytes = this.hexToBytes(decryptedHex);
+                
+                // 前48字节为版本信息
+                let versionString = '';
+                for (let i = 0; i < 48 && i < bytes.length; i++) {
+                    if (bytes[i] === 0) break;
+                    versionString += String.fromCharCode(bytes[i]);
+                }
+                
+                // 接下来16字节为硬件特征码
+                const hardwareId = this.bytesToHex(bytes.slice(48, 64));
+                
+                // 最后12字节为注册表特征码
+                const registryId = this.bytesToHex(bytes.slice(64, 76));
+
+                return {
+                    versionString: versionString.trim(),
+                    hardwareId,
+                    registryId,
+                    decryptedHex
+                };
+            }
+
+            generateRandomBytes(length) {
+                const bytes = new Uint8Array(length);
+                for (let i = 0; i < length; i++) {
+                    bytes[i] = Math.floor(Math.random() * 256);
+                }
+                return this.bytesToHex(bytes);
+            }
+
+            generateActivationCode() {
+                try {
+                    const machineCode = document.getElementById('machineCode').value.trim();
+                    const version = document.getElementById('version').value;
+
+                    if (!machineCode || !version) {
+                        throw new Error('请填写完整信息');
+                    }
+
+                    // 使用新的解密流程获取完整的版本、硬件特征码和注册表特征码
+                    const fullData = this.parseFullMachineCodeData(machineCode);
+                    
+                    // 保持原有的激活码生成逻辑
+                    const parsed = this.parseMachineCode(machineCode);
+                    const decryptedHex = this.decrypt3DES(parsed.ciphertext, parsed.fullKey);
+                    const decryptedData = this.parseDecryptedData(decryptedHex);
+
+                    let template;
+                    if (version === '2.1.1') {
+                        template = {
+                            versionByte: '0C',
+                            startDate: '170101',
+                            endDate: '7F0101',
+                            payloadData: 'CDFCC96F944932998E9174570BF2F600754B49684F2F728262A281DD961703C35484E5DABC79833F717032E03DC1330FB09BBFBEA7E6164DD7C422E41CE3950BE5A9D6F8AD31BB182067B15F6B17382C00013E7F'
+                        };
+                    } else {
+                        template = {
+                            versionByte: '0E',
+                            startDate: '170101',
+                            endDate: '7F0101',
+                            payloadData: 'D069F58C15FC4AA4807D888976422AD21261483137BE9E24A5B3E9B3CBDC8096F020AB07F2BD01D7B0F75C694E8298062A55914F2978FF98362616916161D1566B2C0001365F'
+                        };
+                    }
+
+                    let encryptionKey;
+                    if (version === '2.1.1') {
+                        encryptionKey = 'D62C0000AE7200000000000000000000';
+                    } else {
+                        encryptionKey = 'BE180000846700000000000000000000';
+                    }
+                    const randomKey = encryptionKey.substring(0, 16);
+                    const fullKey = encryptionKey + "0000000000000000";
+
+                    if (fullKey.length !== 48) {
+                        throw new Error(`密钥长度错误: 期望48个字符，实际${fullKey.length}个字符`);
+                    }
+
+                    // 现在解密结果就是72字节的有效数据
+                    const plaintext = decryptedHex.substring(0, 56) + 
+                                    template.versionByte + template.startDate + template.endDate + 
+                                    '00' + '50' + '00' + '01' + template.payloadData;
+
+                    const secondEncPlaintext = plaintext;
+                    const secondEncKey = encryptionKey;
+                    const encryptedPayload = this.encrypt3DES(plaintext, fullKey);
+                    
+                    const cipherLength = (encryptedPayload.length / 2).toString(16).padStart(2, '0').toUpperCase();
+                    // meaningless部分固定为3333333333333333
+                    const meaningless = '3333333333333333';
+                    const activationCode = cipherLength + '0001' + randomKey.substring(0, 16) + meaningless + encryptedPayload;
+
+                    const first28Bytes = decryptedHex.substring(0, 56);
+                    
+                    this.showResult({
+                        success: true,
+                        machineCode,
+                        version,
+                        hardwareId: decryptedData.hardwareId,
+                        registryId: decryptedData.registryId,
+                        activationCode,
+                        versionString: decryptedData.versionString,
+                        decryptKey: parsed.key,
+                        decryptedHex: parsed.ciphertext,
+                        first28Bytes: first28Bytes,
+                        secondEncKey: secondEncKey,
+                        secondEncPlaintext: secondEncPlaintext,
+                        secondEncCiphertext: encryptedPayload,
+                        // 新解密流程的完整数据
+                        fullVersionString: fullData.versionString,
+                        fullHardwareId: fullData.hardwareId,
+                        fullRegistryId: fullData.registryId,
+                        fullDecryptedHex: fullData.decryptedHex
+                    });
+
+                } catch (error) {
+                    this.showResult({
+                        success: false,
+                        error: error.message
+                    });
+                }
+            }
+
+            showResult(result) {
+                if (result.success) {
+                    this.resultDiv.innerHTML = `
+                        <div class="result success">
+                            <h3>✅ 激活码生成成功</h3>
+                            <div class="result-item">
+                                <label>软件版本：</label>
+                                <div class="value">${result.fullVersionString}</div>
+                            </div>
+                            <div class="result-item">
+                                <label>硬件特征码：</label>
+                                <div class="value">${result.fullHardwareId} <button class="copy-btn" onclick="copyToClipboard('${result.fullHardwareId}')">复制</button></div>
+                            </div>
+                            <div class="result-item">
+                                <label>注册表特征码：</label>
+                                <div class="value">${result.fullRegistryId} <button class="copy-btn" onclick="copyToClipboard('${result.fullRegistryId}')">复制</button></div>
+                            </div>
+                            <div class="result-item">
+                                <label>激活码：</label>
+                                <div class="value" style="color: #e74c3c; font-weight: bold; font-size: 1.1em;">${result.activationCode} <button class="copy-btn" onclick="copyToClipboard('${result.activationCode}')">复制</button></div>
+                            </div>
+
+                            <div class="result-item">
+                                <label>第一次解密Key：</label>
+                                <div class="value">${result.decryptKey} <button class="copy-btn" onclick="copyToClipboard('${result.decryptKey}')">复制</button></div>
+                            </div>
+                            <div class="result-item">
+                                <label>第一次解密HEX（解密前密文）：</label>
+                                <div class="value">${result.decryptedHex} <button class="copy-btn" onclick="copyToClipboard('${result.decryptedHex}')">复制</button></div>
+                            </div>
+                            <div class="result-item">
+                                 <label>解密前28字节HEX：</label>
+                                 <div class="value">${result.first28Bytes} <button class="copy-btn" onclick="copyToClipboard('${result.first28Bytes}')">复制</button></div>
+                             </div>
+                             <div class="result-item">
+                                 <label>第二次加密前HEX明文：</label>
+                                 <div class="value">${result.secondEncPlaintext} <button class="copy-btn" onclick="copyToClipboard('${result.secondEncPlaintext}')">复制</button></div>
+                             </div>
+                             <div class="result-item">
+                                 <label>第二次加密HEX密钥：</label>
+                                 <div class="value">${result.secondEncKey} <button class="copy-btn" onclick="copyToClipboard('${result.secondEncKey}')">复制</button></div>
+                             </div>
+                             <div class="result-item">
+                                 <label>第二次加密后HEX：</label>
+                                 <div class="value">${result.secondEncCiphertext} <button class="copy-btn" onclick="copyToClipboard('${result.secondEncCiphertext}')">复制</button></div>
+                             </div>
+                         </div>
+                     `;
+                } else {
+                    this.resultDiv.innerHTML = `
+                        <div class="result error">
+                            <h3>❌ 生成失败</h3>
+                            <p>${result.error}</p>
+                        </div>
+                    `;
+                }
+                this.resultDiv.style.display = 'block';
+            }
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('已复制到剪贴板');
+            }).catch(() => {
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                alert('已复制到剪贴板');
+            });
+        }
+
+        new ZTESTBGenerator();
+        
+        // 3DES加解密测试功能
+        const operationSelect = document.getElementById('operation');
+        const dataLabel = document.getElementById('dataLabel');
+        const dataInput = document.getElementById('hexData');
+        const cryptBtn = document.getElementById('cryptBtn');
+        
+        // 操作类型变化时更新界面
+        operationSelect.addEventListener('change', function() {
+            const operation = this.value;
+            if (operation === 'encrypt') {
+                dataLabel.textContent = 'HEX明文：';
+                dataInput.placeholder = '请输入要加密的HEX明文';
+                cryptBtn.textContent = '加密';
+            } else {
+                dataLabel.textContent = 'HEX密文：';
+                dataInput.placeholder = '请输入要解密的HEX密文';
+                cryptBtn.textContent = '解密';
+            }
+        });
+        
+        document.getElementById('cryptForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const operation = document.getElementById('operation').value;
+            const hexKey = document.getElementById('hexKey').value.trim();
+            const hexData = document.getElementById('hexData').value.trim();
+            const resultDiv = document.getElementById('cryptResult');
+            
+            try {
+                // 验证输入
+                if (hexKey.length !== 32 && hexKey.length !== 48) {
+                    throw new Error('密钥长度必须为32个字符（16字节）或48个字符（24字节）');
+                }
+                
+                if (!/^[0-9A-Fa-f]+$/.test(hexKey)) {
+                    throw new Error('密钥必须为有效的HEX格式');
+                }
+                
+                if (!/^[0-9A-Fa-f]+$/.test(hexData)) {
+                    throw new Error('数据必须为有效的HEX格式');
+                }
+                
+                // 扩展密钥为24字节（16字节密钥用0填充，24字节密钥直接使用）
+                const fullKey = hexKey.length === 32 ? hexKey + "0000000000000000" : hexKey;
+                const keyWords = CryptoJS.enc.Hex.parse(fullKey);
+                const dataWords = CryptoJS.enc.Hex.parse(hexData);
+                
+                let result, resultHex, successMsg, inputLabel, outputLabel;
+                
+                if (operation === 'encrypt') {
+                    // 加密
+                    result = CryptoJS.TripleDES.encrypt(
+                        dataWords,
+                        keyWords,
+                        {
+                            mode: CryptoJS.mode.ECB,
+                            padding: CryptoJS.pad.Pkcs7
+                        }
+                    );
+                    resultHex = result.ciphertext.toString(CryptoJS.enc.Hex).toUpperCase();
+                    successMsg = '✅ 加密成功';
+                    inputLabel = '输入明文：';
+                    outputLabel = '加密结果（HEX）：';
+                } else {
+                    // 解密
+                    result = CryptoJS.TripleDES.decrypt(
+                        { ciphertext: dataWords },
+                        keyWords,
+                        {
+                            mode: CryptoJS.mode.ECB,
+                            padding: CryptoJS.pad.Pkcs7
+                        }
+                    );
+                    resultHex = result.toString(CryptoJS.enc.Hex).toUpperCase();
+                    successMsg = '✅ 解密成功';
+                    inputLabel = '输入密文：';
+                    outputLabel = '解密结果（HEX）：';
+                }
+                
+                // 显示结果
+                resultDiv.innerHTML = `
+                    <div class="result success">
+                        <h3>${successMsg}</h3>
+                        <div class="result-item">
+                            <label>输入密钥（${hexKey.length === 32 ? '16字节' : '24字节'}）：</label>
+                            <div class="value">${hexKey.toUpperCase()}</div>
+                        </div>
+                        ${hexKey.length === 32 ? `<div class="result-item">
+                            <label>扩展密钥（24字节，用0填充）：</label>
+                            <div class="value">${fullKey.toUpperCase()}</div>
+                        </div>` : ''}
+                        <div class="result-item">
+                            <label>${inputLabel}</label>
+                            <div class="value">${hexData.toUpperCase()}</div>
+                        </div>
+                        <div class="result-item">
+                            <label>${outputLabel}</label>
+                            <div class="value">${resultHex} <button class="copy-btn" onclick="copyToClipboard('${resultHex}')">复制</button></div>
+                        </div>
+                    </div>
+                `;
+                
+            } catch (error) {
+                const operationText = operation === 'encrypt' ? '加密' : '解密';
+                resultDiv.innerHTML = `
+                    <div class="result error">
+                        <h3>❌ ${operationText}失败</h3>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+            }
+            
+            resultDiv.style.display = 'block';
+        });
+    </script>
+</body>
+</html>
